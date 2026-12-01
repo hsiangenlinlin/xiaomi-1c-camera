@@ -1,0 +1,42 @@
+{
+  "name": "Xiaomi 1C Camera",
+  "version": "0.1.1",
+  "slug": "xiaomi_1c_camera",
+  "description": "On-demand Xiaomi 1C camera preview for Home Assistant dashboards",
+  "arch": [
+    "aarch64",
+    "amd64"
+  ],
+  "startup": "application",
+  "boot": "auto",
+  "init": true,
+  "stage": "experimental",
+  "ingress": true,
+  "ingress_port": 8099,
+  "ingress_stream": true,
+  "panel_icon": "mdi:camera",
+  "panel_title": "1C 相機",
+  "panel_admin": true,
+  "watchdog": "http://[HOST]:[PORT:8099]/health",
+  "timeout": 30,
+  "options": {
+    "robot_host": null,
+    "auto_prepare": true,
+    "camera_username": "camera",
+    "camera_password": null,
+    "recovery_retry": 0
+  },
+  "schema": {
+    "robot_host": "str",
+    "auto_prepare": "bool",
+    "camera_username": "str",
+    "camera_password": "password",
+    "recovery_retry": "int(0,)"
+  },
+  "map": [
+    {
+      "type": "addon_config",
+      "read_only": true
+    }
+  ]
+}

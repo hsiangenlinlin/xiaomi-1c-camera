@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Xiaomi 1C 相機</title>
+  <style>
+    :root { color-scheme:dark; font:16px system-ui,sans-serif; background:#101719; color:#e5eeee }
+    * { box-sizing:border-box }
+    [hidden] { display:none!important }
+    body { max-width:960px; margin:0 auto; padding:clamp(16px,3vw,36px) }
+    header,.toolbar,.setup-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    header,.toolbar { justify-content:space-between }
+    header { margin-bottom:20px }
+    h1 { font-size:24px; margin:0 }
+    h2 { font-size:17px; margin:0 }
+    p { line-height:1.6; font-size:14px }
+    #badge { border:1px solid #3c5357; border-radius:24px; padding:6px 12px; color:#bddacf }
+    .setup { margin-bottom:20px; padding:18px; background:#24211a; border:1px solid #64583a; border-radius:12px }
+    input { flex:1 1 220px; min-width:0; padding:10px; border:1px solid #64583a; border-radius:8px }
+    button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid #425a60; padding:8px 16px; min-height:44px; background:#26373b; color:#e9f3f5 }
+    button:disabled { opacity:.5; cursor:not-allowed }
+    button:focus-visible,input:focus-visible { outline:3px solid #8fe9c4; outline-offset:3px }
+    .screen { position:relative; aspect-ratio:4/3; background:#070c0e; border:1px solid #2b3b3f; border-radius:12px; overflow:hidden }
+    .screen img { display:block; width:100%; height:100%; object-fit:contain }
+    #overlay { position:absolute; inset:0; display:grid; place-items:center; text-align:center; background:#101719; color:#b7cbd2; padding:16px }
+    .toolbar { margin-top:14px }
+    .telemetry { display:flex; gap:8px 20px; flex-wrap:wrap; font-size:14px; color:#9fafb2 }
+    .telemetry strong { color:#e5eeee; font-variant-numeric:tabular-nums }
+    #message,#keyMessage { color:#e8bd9c }
+    footer { font-size:13px; color:#9fafb2; margin-top:20px }
+  </style>
+</head>
+<body>
+  <header><h1>Xiaomi 1C 相機</h1><span id="badge" role="status">正在連線</span></header>
+  <section id="keySetup" class="setup" aria-labelledby="keyTitle" hidden>
+    <h2 id="keyTitle">設定掃地機 SSH 金鑰</h2>
+    <p>選擇可登入自己掃地機 root 帳號的未加密 SSH 私鑰。金鑰會保存在此應用程式的私有資料目錄。</p>
+    <div class="setup-row">
+      <input id="sshKey" type="file" aria-label="SSH 私鑰檔案">
+      <button id="uploadKey" type="button">驗證並儲存</button>
+    </div>
+    <p id="keyMessage" role="alert"></p>
+  </section>
+  <main aria-label="相機預覽">
+    <div class="screen">
+      <img id="camera" alt="掃地機即時灰階影像">
+      <div id="overlay">正在連接相機…</div>
+    </div>
+    <div class="toolbar">
+      <div class="telemetry">
+        <span>影格率 <strong id="fps">—</strong></span>
+        <span>影像年齡 <strong id="age">—</strong></span>
+        <span>機器 <strong id="robot">—</strong></span>
+      </div>
+      <button id="toggleView" type="button">停止觀看</button>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <p id="demo" hidden>目前顯示離線示範影像。</p>
+  </main>
+  <footer>640 × 480 灰階即時預覽。此應用程式只在有人觀看時要求影像，不儲存錄影。</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

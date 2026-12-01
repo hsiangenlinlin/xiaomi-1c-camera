@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.id_rsa
+*.pem
+*.key
+known_hosts
+*.log
+*.pgm
+*.jpg
+*.png

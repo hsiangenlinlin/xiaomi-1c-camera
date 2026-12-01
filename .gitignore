@@ -1,0 +1,37 @@
+.DS_Store
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv*/
+
+# Credentials and identity material
+*.id_rsa
+*.pem
+*.key
+robot.id_rsa
+known_hosts
+*passkey*
+*token*
+
+# Robot/vendor/private artifacts
+*.tar
+*.tar.gz
+*.zip
+*.img
+*.bin
+private-backup/
+camera-images/
+audio/
+*.pgm
+*.png
+*.jpg
+*.jpeg
+*.ogg
+
+# Local output and logs
+assets/
+build/
+dist/
+*.log
+*.jsonl
+service.log*

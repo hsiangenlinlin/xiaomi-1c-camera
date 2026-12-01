@@ -1,0 +1,16 @@
+configuration:
+  robot_host:
+    name: 掃地機 IPv4 位址
+    description: Xiaomi 1C 的區網位址，不是 Home Assistant 的位址。
+  auto_prepare:
+    name: 自動準備相機
+    description: 掃地機重開後，連續兩次確認停靠或待機才重新載入相機 probe；過程會重啟一次 AVA。
+  camera_username:
+    name: 內部相機帳號
+    description: Home Assistant 內部 MJPEG 連線使用的 Basic Authentication 帳號。
+  camera_password:
+    name: 內部相機密碼
+    description: Home Assistant 內部 MJPEG 連線使用的密碼，不是 SSH private key。
+  recovery_retry:
+    name: 故障解除代號
+    description: 正常時不要修改。只有檢查並排除 preparation_blocked 原因後，才把數字增加一。

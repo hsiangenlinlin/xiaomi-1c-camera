@@ -1,0 +1,16 @@
+configuration:
+  robot_host:
+    name: Robot IPv4 address
+    description: Local network address of the Xiaomi 1C, not the Home Assistant address.
+  auto_prepare:
+    name: Automatically prepare the camera
+    description: Reload the camera probe after a robot reboot, but only after two docked or idle checks. This restarts AVA once.
+  camera_username:
+    name: Internal camera username
+    description: Basic authentication username used by Home Assistant's internal MJPEG connection.
+  camera_password:
+    name: Internal camera password
+    description: Basic authentication password used by Home Assistant's internal MJPEG connection. This is not the SSH key.
+  recovery_retry:
+    name: Recovery acknowledgement
+    description: Normally leave unchanged. Increase by one only after inspecting and resolving a preparation_blocked failure.
